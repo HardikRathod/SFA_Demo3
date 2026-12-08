@@ -16,6 +16,14 @@ For frontend development, keep Compose running and run `npm.cmd run dev` on Wind
 
 The stack binds to the local machine. User and role records manage assignments and menu permission settings. Sign-in uses the password stored in User Master. Menu and data-scope authorization require separate enforcement. Accounts configured for Mobile OTP or Email OTP require an OTP integration before they can sign in. Records from the browser-storage demo remain in the original browser and are not imported automatically.
 
+## Deploy from GitHub to Vercel
+
+Import `HardikRathod/SFA_Demo3` into Vercel using the repository root and `main` as the production branch. The repository configuration builds React and serves it from the FastAPI application.
+
+Set `DATABASE_URL` in Vercel to a hosted PostgreSQL connection string before deploying. Use a separate database for previews if you enable them. The database hostname in the local Compose configuration is only reachable inside Docker.
+
+After the first healthy deployment to a new database, run `python -m backend.bootstrap_admin` from a local shell connected to that same PostgreSQL database to create the first administrator. Verify the deployment at `/api/health` and sign in with that account.
+
 ## Navigation
 
 The sidebar reads active modules and menus from PostgreSQL. Menu Master controls each label, display order, status, and page route. A menu appears when its module is active and its route points to an available Admin page. The first startup after this change adds missing Admin routes once and preserves existing menu records. Subsequent starts preserve edits and removals. If every menu is hidden, sign in first and then use the API docs to re-enable a module and menu.

@@ -1,0 +1,8 @@
+.env
+.env.*
+backend/.env
+backend/.env.*
+node_modules/
+dist/
+SFA_Demo3-1.0.0-IIS-Direct/
+SFA_Demo3-1.0.0-IIS-Direct.zip

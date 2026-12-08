@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "buildCommand": "npm ci && npm run build",
+  "functions": {
+    "backend/app.py": {
+      "includeFiles": "{dist/**,src/admin-masters.json}",
+      "excludeFiles": "SFA_Demo3-1.0.0-IIS-Direct*"
+    }
+  }
+}
