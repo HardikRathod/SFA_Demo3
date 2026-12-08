@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: fieldline
+      POSTGRES_USER: fieldline
+      POSTGRES_PASSWORD: fieldline_dev
+    volumes:
+      - admin_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fieldline -d fieldline"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://fieldline:fieldline_dev@postgres:5432/fieldline
+      GOOGLE_MAPS_BROWSER_KEY: ${GOOGLE_MAPS_BROWSER_KEY:-}
+      GOOGLE_MAPS_MAP_ID: ${GOOGLE_MAPS_MAP_ID:-}
+    ports:
+      - "127.0.0.1:4180:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  admin_data:

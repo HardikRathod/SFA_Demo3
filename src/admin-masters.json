@@ -1,0 +1,1442 @@
+{
+  "countries": {
+    "title": "Country Master",
+    "columns": [
+      "code",
+      "name",
+      "isoCode",
+      "status"
+    ],
+    "fields": [
+      {
+        "key": "code",
+        "label": "Country code",
+        "unique": true
+      },
+      {
+        "key": "name",
+        "label": "Country name"
+      },
+      {
+        "key": "isoCode",
+        "label": "ISO alpha-2 code",
+        "pattern": "[A-Za-z]{2}",
+        "unique": true
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "choices": [
+          "Active",
+          "Inactive"
+        ]
+      }
+    ]
+  },
+  "states": {
+    "title": "State Master",
+    "uniqueBy": [
+      "countryId",
+      "name"
+    ],
+    "columns": [
+      "code",
+      "name",
+      "countryId",
+      "status"
+    ],
+    "fields": [
+      {
+        "key": "code",
+        "label": "State code",
+        "unique": true
+      },
+      {
+        "key": "name",
+        "label": "State name"
+      },
+      {
+        "key": "countryId",
+        "label": "Country",
+        "source": "countries"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "choices": [
+          "Active",
+          "Inactive"
+        ]
+      }
+    ]
+  },
+  "counties": {
+    "title": "County Master",
+    "uniqueBy": [
+      "stateId",
+      "name"
+    ],
+    "columns": [
+      "code",
+      "name",
+      "stateId",
+      "status"
+    ],
+    "fields": [
+      {
+        "key": "code",
+        "label": "County code",
+        "unique": true
+      },
+      {
+        "key": "name",
+        "label": "County name"
+      },
+      {
+        "key": "stateId",
+        "label": "State",
+        "source": "states"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "choices": [
+          "Active",
+          "Inactive"
+        ]
+      }
+    ],
+    "navigation": false
+  },
+  "cities": {
+    "title": "City Master",
+    "uniqueBy": [
+      "stateId",
+      "name"
+    ],
+    "columns": [
+      "code",
+      "name",
+      "countryId",
+      "stateId",
+      "status"
+    ],
+    "fields": [
+      {
+        "key": "code",
+        "label": "City code",
+        "unique": true
+      },
+      {
+        "key": "name",
+        "label": "City name"
+      },
+      {
+        "key": "countryId",
+        "label": "Country",
+        "source": "countries"
+      },
+      {
+        "key": "stateId",
+        "label": "State",
+        "source": "states",
+        "match": "countryId"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "choices": [
+          "Active",
+          "Inactive"
+        ]
+      }
+    ]
+  },
+  "locations": {
+    "title": "Location Master",
+    "columns": [
+      "code",
+      "name",
+      "cityId",
+      "postalCode",
+      "status"
+    ],
+    "fields": [
+      {
+        "key": "code",
+        "label": "Location code",
+        "unique": true
+      },
+      {
+        "key": "name",
+        "label": "Location name"
+      },
+      {
+        "key": "cityId",
+        "label": "City",
+        "source": "cities"
+      },
+      {
+        "key": "address",
+        "label": "Street address",
+        "type": "textarea",
+        "optional": true
+      },
+      {
+        "key": "postalCode",
+        "label": "Postal code",
+        "type": "text",
+        "optional": true
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "choices": [
+          "Active",
+          "Inactive"
+        ]
+      }
+    ]
+  },
+  "companies": {
+    "title": "Company Master",
+    "columns": [
+      "code",
+      "name",
+      "registeredName",
+      "industryId",
+      "contactPerson",
+      "gstNumber",
+      "financialYearStart",
+      "financialYearEnd"
+    ],
+    "fields": [
+      {
+        "key": "code",
+        "label": "Company code",
+        "unique": true
+      },
+      {
+        "key": "name",
+        "label": "Company name"
+      },
+      {
+        "key": "registeredName",
+        "label": "Registered name",
+        "optional": true
+      },
+      {
+        "key": "logo",
+        "label": "Company logo",
+        "optional": true,
+        "type": "photo",
+        "imageTypes": [
+          "jpeg",
+          "png"
+        ]
+      },
+      {
+        "key": "industryId",
+        "label": "Industry",
+        "optional": true,
+        "source": "codes",
+        "sourceFilter": {
+          "codeType": "Industry"
+        },
+        "emptyHint": "Add a code with Code Type Industry in Codes Master."
+      },
+      {
+        "key": "companySize",
+        "label": "Company size",
+        "optional": true
+      },
+      {
+        "key": "addressLine1",
+        "label": "Address 1"
+      },
+      {
+        "key": "addressLine2",
+        "label": "Address 2",
+        "optional": true
+      },
+      {
+        "key": "addressLine3",
+        "label": "Address 3",
+        "optional": true
+      },
+      {
+        "key": "countryId",
+        "label": "Country",
+        "source": "countries",
+        "derivedFrom": "cityId"
+      },
+      {
+        "key": "stateId",
+        "label": "State",
+        "source": "states",
+        "match": "countryId",
+        "derivedFrom": "cityId"
+      },
+      {
+        "key": "cityId",
+        "label": "City",
+        "source": "cities",
+        "match": "stateId",
+        "copyFromSource": [
+          "stateId",
+          "countryId"
+        ]
+      },
+      {
+        "key": "postalCode",
+        "label": "PIN / ZIP code"
+      },
+      {
+        "key": "currency",
+        "label": "Currency",
+        "uppercase": true,
+        "pattern": "[A-Z]{3}",
+        "hint": "Enter a three-letter currency code, such as INR."
+      },
+      {
+        "key": "contactPerson",
+        "label": "Contact person 1"
+      },
+      {
+        "key": "mobileNo",
+        "label": "Mobile",
+        "type": "tel"
+      },
+      {
+        "key": "contactEmail1",
+        "label": "Email",
+        "type": "email"
+      },
+      {
+        "key": "contactPerson2",
+        "label": "Contact person 2",
+        "optional": true
+      },
+      {
+        "key": "mobileNo2",
+        "label": "Mobile",
+        "optional": true,
+        "type": "tel"
+      },
+      {
+        "key": "contactEmail2",
+        "label": "Email",
+        "optional": true,
+        "type": "email"
+      },
+      {
+        "key": "email",
+        "label": "Company mail ID",
+        "type": "email"
+      },
+      {
+        "key": "website",
+        "label": "Website",
+        "optional": true,
+        "type": "url",
+        "hint": "Include https:// or http://."
+      },
+      {
+        "key": "salesEmail",
+        "label": "Sales email",
+        "optional": true,
+        "type": "email"
+      },
+      {
+        "key": "purchaseEmail",
+        "label": "Purchase email",
+        "optional": true,
+        "type": "email"
+      },
+      {
+        "key": "phone",
+        "label": "Phone no.",
+        "optional": true,
+        "type": "tel"
+      },
+      {
+        "key": "gstNumber",
+        "label": "GST number",
+        "uppercase": true,
+        "pattern": "[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]",
+        "hint": "Enter a 15-character GSTIN, such as 22ABCDE1234F1Z5."
+      },
+      {
+        "key": "panNumber",
+        "label": "PAN number",
+        "uppercase": true,
+        "pattern": "[A-Z]{5}[0-9]{4}[A-Z]",
+        "hint": "Enter 10 characters, such as ABCDE1234F."
+      },
+      {
+        "key": "cinNumber",
+        "label": "CIN registration number",
+        "optional": true
+      },
+      {
+        "key": "internationalTaxId",
+        "label": "Tax ID (international)",
+        "optional": true
+      },
+      {
+        "key": "financialYearStart",
+        "label": "Financial year start",
+        "type": "date"
+      },
+      {
+        "key": "financialYearEnd",
+        "label": "Financial year end",
+        "type": "date"
+      },
+      {
+        "key": "bankAccounts",
+        "label": "Bank accounts",
+        "optional": true,
+        "type": "bankGrid",
+        "fields": [
+          {
+            "key": "bankName",
+            "label": "Bank name"
+          },
+          {
+            "key": "bankAddress",
+            "label": "Bank address",
+            "optional": true
+          },
+          {
+            "key": "branch",
+            "label": "Branch",
+            "optional": true
+          },
+          {
+            "key": "accountNumber",
+            "label": "Account no."
+          },
+          {
+            "key": "ifscCode",
+            "label": "IFSC code",
+            "optional": true
+          },
+          {
+            "key": "micrCode",
+            "label": "MICR code",
+            "optional": true
+          },
+          {
+            "key": "isDefault",
+            "label": "Default bank",
+            "type": "checkbox"
+          }
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "title": "Company Details",
+        "fields": [
+          "code",
+          "name",
+          "registeredName",
+          "logo",
+          "industryId",
+          "companySize"
+        ]
+      },
+      {
+        "title": "Registered Address",
+        "fields": [
+          "addressLine1",
+          "addressLine2",
+          "addressLine3",
+          "cityId",
+          "stateId",
+          "countryId",
+          "postalCode",
+          "currency"
+        ]
+      },
+      {
+        "title": "Contact Person 1",
+        "fields": [
+          "contactPerson",
+          "mobileNo",
+          "contactEmail1"
+        ]
+      },
+      {
+        "title": "Contact Person 2",
+        "fields": [
+          "contactPerson2",
+          "mobileNo2",
+          "contactEmail2"
+        ]
+      },
+      {
+        "title": "Company Communication",
+        "fields": [
+          "email",
+          "website",
+          "salesEmail",
+          "purchaseEmail",
+          "phone"
+        ]
+      },
+      {
+        "title": "Registration & Finance",
+        "fields": [
+          "gstNumber",
+          "panNumber",
+          "cinNumber",
+          "internationalTaxId",
+          "financialYearStart",
+          "financialYearEnd"
+        ]
+      },
+      {
+        "title": "Bank Details",
+        "fields": [
+          "bankAccounts"
+        ]
+      }
+    ]
+  },
+  "branches": {
+    "title": "Branch / Site Master",
+    "columns": [
+      "branchNumber",
+      "code",
+      "name",
+      "type",
+      "companyId",
+      "parentCompanyId",
+      "zoneCodeId",
+      "cityId",
+      "status"
+    ],
+    "fields": [
+      {
+        "key": "branchNumber",
+        "label": "Branch ID",
+        "readOnly": true
+      },
+      {
+        "key": "companyId",
+        "label": "Company",
+        "source": "companies"
+      },
+      {
+        "key": "code",
+        "label": "Branch code",
+        "unique": true,
+        "uppercase": true,
+        "pattern": "[A-Z0-9_-]+",
+        "hint": "Use uppercase letters, digits, hyphens, or underscores."
+      },
+      {
+        "key": "name",
+        "label": "Branch name"
+      },
+      {
+        "key": "type",
+        "label": "Branch type",
+        "choices": [
+          "Head Office",
+          "Regional Office",
+          "Branch",
+          "Depot",
+          "Warehouse",
+          "Sales Office"
+        ],
+        "initial": ""
+      },
+      {
+        "key": "parentCompanyId",
+        "label": "Parent branch",
+        "source": "companies",
+        "emptyHint": "Add a company in Company Master."
+      },
+      {
+        "key": "zoneCodeId",
+        "label": "Region / Zone",
+        "source": "codes",
+        "emptyHint": "Add a code with Code Type Zone in Codes Master.",
+        "sourceFilter": {
+          "codeType": "Zone"
+        }
+      },
+      {
+        "key": "openingDate",
+        "label": "Opening date",
+        "optional": true,
+        "type": "date"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "choices": [
+          "Active",
+          "Inactive"
+        ]
+      },
+      {
+        "key": "addressLine1",
+        "label": "Address line 1"
+      },
+      {
+        "key": "addressLine2",
+        "label": "Address line 2",
+        "optional": true
+      },
+      {
+        "key": "countryId",
+        "label": "Country",
+        "source": "countries",
+        "derivedFrom": "cityId"
+      },
+      {
+        "key": "stateId",
+        "label": "State",
+        "source": "states",
+        "match": "countryId",
+        "derivedFrom": "cityId"
+      },
+      {
+        "key": "cityId",
+        "label": "City",
+        "source": "cities",
+        "match": "stateId",
+        "copyFromSource": [
+          "stateId",
+          "countryId"
+        ]
+      },
+      {
+        "key": "postalCode",
+        "label": "PIN / ZIP code"
+      },
+      {
+        "key": "phone",
+        "label": "Branch phone",
+        "optional": true,
+        "type": "tel"
+      },
+      {
+        "key": "mobile",
+        "label": "Branch mobile",
+        "optional": true,
+        "type": "tel"
+      },
+      {
+        "key": "email",
+        "label": "Branch email",
+        "optional": true,
+        "type": "email"
+      },
+      {
+        "key": "latitude",
+        "label": "Latitude",
+        "optional": true,
+        "type": "decimal",
+        "min": -90,
+        "max": 90,
+        "requiredWhen": {
+          "enforceGeofence": "Yes"
+        }
+      },
+      {
+        "key": "longitude",
+        "label": "Longitude",
+        "optional": true,
+        "type": "decimal",
+        "min": -180,
+        "max": 180,
+        "requiredWhen": {
+          "enforceGeofence": "Yes"
+        }
+      },
+      {
+        "key": "geofenceRadius",
+        "label": "Geo-fence radius (m)",
+        "optional": true,
+        "type": "number",
+        "min": 50,
+        "max": 500,
+        "requiredWhen": {
+          "enforceGeofence": "Yes"
+        }
+      },
+      {
+        "key": "enforceGeofence",
+        "label": "Enforce geo-fence for attendance",
+        "choices": [
+          "No",
+          "Yes"
+        ]
+      },
+      {
+        "key": "googlePlaceId",
+        "label": "Google Place ID",
+        "optional": true,
+        "readOnly": true,
+        "submitDerived": true
+      },
+      {
+        "key": "gstNumber",
+        "label": "Branch GST number",
+        "uppercase": true,
+        "pattern": "[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]",
+        "hint": "Enter a 15-character GSTIN, such as 22ABCDE1234F1Z5."
+      },
+      {
+        "key": "gstStateCode",
+        "label": "GST state code",
+        "readOnly": true,
+        "derivedFrom": "gstNumber"
+      },
+      {
+        "key": "taxRegistrationType",
+        "label": "Tax registration type",
+        "optional": true,
+        "choices": [
+          "Regular",
+          "Composition",
+          "Unregistered"
+        ],
+        "initial": ""
+      },
+      {
+        "key": "panNumber",
+        "label": "PAN",
+        "uppercase": true,
+        "pattern": "[A-Z]{5}[0-9]{4}[A-Z]",
+        "hint": "Enter 10 characters, such as ABCDE1234F."
+      },
+      {
+        "key": "placeOfSupplyStateId",
+        "label": "Default place of supply",
+        "source": "states",
+        "match": "countryId"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Basic Information",
+        "fields": [
+          "branchNumber",
+          "companyId",
+          "code",
+          "name",
+          "type",
+          "parentCompanyId",
+          "zoneCodeId",
+          "openingDate",
+          "status"
+        ]
+      },
+      {
+        "title": "Address & Contact",
+        "fields": [
+          "addressLine1",
+          "addressLine2",
+          "cityId",
+          "stateId",
+          "countryId",
+          "postalCode",
+          "phone",
+          "mobile",
+          "email"
+        ]
+      },
+      {
+        "title": "Location",
+        "fields": [
+          "latitude",
+          "longitude",
+          "geofenceRadius",
+          "enforceGeofence",
+          "googlePlaceId"
+        ]
+      },
+      {
+        "title": "Tax & Legal",
+        "fields": [
+          "gstNumber",
+          "gstStateCode",
+          "taxRegistrationType",
+          "panNumber",
+          "placeOfSupplyStateId"
+        ]
+      }
+    ]
+  },
+  "departments": {
+    "title": "Department Master",
+    "uniqueBy": [
+      "branchId",
+      "name"
+    ],
+    "columns": [
+      "code",
+      "name",
+      "branchId",
+      "status"
+    ],
+    "fields": [
+      {
+        "key": "code",
+        "label": "Department code",
+        "unique": true
+      },
+      {
+        "key": "name",
+        "label": "Department name"
+      },
+      {
+        "key": "branchId",
+        "label": "Branch / site",
+        "source": "branches"
+      },
+      {
+        "key": "description",
+        "label": "Description",
+        "type": "textarea",
+        "optional": true
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "choices": [
+          "Active",
+          "Inactive"
+        ]
+      }
+    ]
+  },
+  "users": {
+    "title": "User Master",
+    "columns": [
+      "username",
+      "firstName",
+      "lastName",
+      "email",
+      "branchId",
+      "roleIds"
+    ],
+    "fields": [
+      {
+        "key": "firstName",
+        "label": "First name"
+      },
+      {
+        "key": "middleName",
+        "label": "Middle name",
+        "optional": true
+      },
+      {
+        "key": "lastName",
+        "label": "Last name"
+      },
+      {
+        "key": "gender",
+        "label": "Gender",
+        "choices": [
+          "Male",
+          "Female"
+        ],
+        "initial": ""
+      },
+      {
+        "key": "addressLine1",
+        "label": "Address line 1"
+      },
+      {
+        "key": "addressLine2",
+        "label": "Address line 2",
+        "optional": true
+      },
+      {
+        "key": "addressLine3",
+        "label": "Address line 3",
+        "optional": true
+      },
+      {
+        "key": "countryId",
+        "label": "Country",
+        "source": "countries"
+      },
+      {
+        "key": "stateId",
+        "label": "State",
+        "source": "states",
+        "match": "countryId"
+      },
+      {
+        "key": "cityId",
+        "label": "City",
+        "source": "cities",
+        "match": "stateId"
+      },
+      {
+        "key": "postalCode",
+        "label": "PIN / ZIP code"
+      },
+      {
+        "key": "mobileNo1",
+        "label": "Mobile no. 1",
+        "type": "tel"
+      },
+      {
+        "key": "mobileNo2",
+        "label": "Mobile no. 2",
+        "optional": true,
+        "type": "tel"
+      },
+      {
+        "key": "email",
+        "label": "Email",
+        "type": "email",
+        "unique": true
+      },
+      {
+        "key": "dateOfBirth",
+        "label": "Date of birth",
+        "type": "date"
+      },
+      {
+        "key": "dateOfJoining",
+        "label": "Date of joining",
+        "type": "date"
+      },
+      {
+        "key": "dateOfLeaving",
+        "label": "Date of leaving",
+        "optional": true,
+        "type": "date"
+      },
+      {
+        "key": "aadhaarNo",
+        "label": "Aadhaar no.",
+        "optional": true,
+        "pattern": "[0-9]{12}",
+        "hint": "Enter 12 digits."
+      },
+      {
+        "key": "panNo",
+        "label": "PAN no.",
+        "optional": true,
+        "pattern": "[A-Za-z]{5}[0-9]{4}[A-Za-z]",
+        "hint": "Enter 10 characters, such as ABCDE1234F."
+      },
+      {
+        "key": "photo",
+        "label": "Photo",
+        "optional": true,
+        "type": "photo"
+      },
+      {
+        "key": "username",
+        "label": "User name",
+        "unique": true,
+        "readOnly": true,
+        "disabled": true,
+        "derivedFrom": "email"
+      },
+      {
+        "key": "roleIds",
+        "label": "Roles",
+        "source": "roles",
+        "multiple": true
+      },
+      {
+        "key": "password",
+        "label": "Password",
+        "type": "password",
+        "writeOnly": true
+      },
+      {
+        "key": "branchId",
+        "label": "Branch",
+        "source": "branches"
+      },
+      {
+        "key": "twoFactorMethod",
+        "label": "Two-factor authentication",
+        "choices": [
+          "Off",
+          "Mobile OTP",
+          "Email OTP"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "title": "User Details",
+        "fields": [
+          "firstName",
+          "middleName",
+          "lastName",
+          "gender",
+          "addressLine1",
+          "addressLine2",
+          "addressLine3",
+          "countryId",
+          "stateId",
+          "cityId",
+          "postalCode",
+          "mobileNo1",
+          "mobileNo2",
+          "email",
+          "dateOfBirth",
+          "dateOfJoining",
+          "dateOfLeaving",
+          "aadhaarNo",
+          "panNo",
+          "photo"
+        ]
+      },
+      {
+        "title": "Access Details",
+        "fields": [
+          "username",
+          "roleIds",
+          "password",
+          "branchId",
+          "twoFactorMethod"
+        ]
+      }
+    ]
+  },
+  "modules": {
+    "title": "Module Master",
+    "columns": [
+      "code",
+      "name",
+      "description",
+      "status"
+    ],
+    "fields": [
+      {
+        "key": "code",
+        "label": "Module code",
+        "unique": true
+      },
+      {
+        "key": "name",
+        "label": "Module name"
+      },
+      {
+        "key": "description",
+        "label": "Description",
+        "type": "textarea",
+        "optional": true
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "choices": [
+          "Active",
+          "Inactive"
+        ]
+      }
+    ]
+  },
+  "menus": {
+    "title": "Menu Master",
+    "uniqueBy": [
+      "moduleId",
+      "name"
+    ],
+    "columns": [
+      "code",
+      "name",
+      "moduleId",
+      "route",
+      "sortOrder",
+      "status"
+    ],
+    "fields": [
+      {
+        "key": "code",
+        "label": "Menu code",
+        "unique": true
+      },
+      {
+        "key": "name",
+        "label": "Menu label"
+      },
+      {
+        "key": "moduleId",
+        "label": "Module",
+        "source": "modules"
+      },
+      {
+        "key": "route",
+        "label": "Route",
+        "pattern": "/[^\\s]*",
+        "hint": "Choose an available page route. Menus without a matching page stay hidden."
+      },
+      {
+        "key": "sortOrder",
+        "label": "Display order",
+        "type": "number",
+        "min": 0,
+        "initial": "0"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "choices": [
+          "Active",
+          "Inactive"
+        ]
+      }
+    ]
+  },
+  "roles": {
+    "title": "Roles Master",
+    "columns": [
+      "roleId",
+      "code",
+      "name",
+      "description",
+      "level",
+      "roleType",
+      "platforms",
+      "dataScope",
+      "reportsToRoleId",
+      "isApprover",
+      "status"
+    ],
+    "fields": [
+      {
+        "key": "roleId",
+        "label": "Role ID",
+        "readOnly": true
+      },
+      {
+        "key": "code",
+        "label": "Role code",
+        "unique": true,
+        "pattern": "[A-Z0-9_-]+",
+        "hint": "Use uppercase letters, numbers, hyphens, or underscores."
+      },
+      {
+        "key": "name",
+        "label": "Role name"
+      },
+      {
+        "key": "description",
+        "label": "Description",
+        "type": "textarea",
+        "optional": true
+      },
+      {
+        "key": "level",
+        "label": "Role level",
+        "type": "number",
+        "min": 1,
+        "initial": "3",
+        "hint": "Level 1 is reserved for Company Admin."
+      },
+      {
+        "key": "roleType",
+        "label": "Role type",
+        "choices": [
+          "System",
+          "Custom"
+        ],
+        "initial": "Custom"
+      },
+      {
+        "key": "platforms",
+        "label": "Platform access",
+        "choices": [
+          "Web",
+          "Mobile"
+        ],
+        "multiple": true
+      },
+      {
+        "key": "dataScope",
+        "label": "Data scope",
+        "choices": [
+          "All",
+          "Region",
+          "Team",
+          "Territory",
+          "Self"
+        ],
+        "initial": "Self"
+      },
+      {
+        "key": "reportsToRoleId",
+        "label": "Reports to role",
+        "source": "roles",
+        "optional": true
+      },
+      {
+        "key": "isApprover",
+        "label": "Is approver",
+        "choices": [
+          "Yes",
+          "No"
+        ],
+        "initial": "No"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "choices": [
+          "Active",
+          "Inactive"
+        ]
+      },
+      {
+        "key": "createdBy",
+        "label": "Created by",
+        "readOnly": true
+      },
+      {
+        "key": "createdAt",
+        "label": "Created date",
+        "readOnly": true,
+        "type": "timestamp"
+      },
+      {
+        "key": "createMenuIds",
+        "label": "Add",
+        "source": "menus",
+        "multiple": true,
+        "optional": true
+      },
+      {
+        "key": "editMenuIds",
+        "label": "Edit",
+        "source": "menus",
+        "multiple": true,
+        "optional": true
+      },
+      {
+        "key": "deleteMenuIds",
+        "label": "Delete",
+        "source": "menus",
+        "multiple": true,
+        "optional": true
+      },
+      {
+        "key": "viewMenuIds",
+        "label": "View",
+        "source": "menus",
+        "multiple": true,
+        "optional": true
+      },
+      {
+        "key": "printMenuIds",
+        "label": "Print",
+        "source": "menus",
+        "multiple": true,
+        "optional": true
+      },
+      {
+        "key": "exportMenuIds",
+        "label": "Export",
+        "source": "menus",
+        "multiple": true,
+        "optional": true
+      },
+      {
+        "key": "emailMenuIds",
+        "label": "Email",
+        "source": "menus",
+        "multiple": true,
+        "optional": true
+      },
+      {
+        "key": "whatsappMenuIds",
+        "label": "Whatsapp",
+        "source": "menus",
+        "multiple": true,
+        "optional": true
+      }
+    ],
+    "sections": [
+      {
+        "title": "Role Details",
+        "fields": [
+          "roleId",
+          "code",
+          "name",
+          "description",
+          "level",
+          "roleType",
+          "platforms",
+          "dataScope",
+          "reportsToRoleId",
+          "isApprover",
+          "status",
+          "createdBy",
+          "createdAt"
+        ]
+      }
+    ]
+  },
+  "rights": {
+    "title": "User & Role Association (Rights Master)",
+    "uniqueBy": [
+      "userId",
+      "roleId"
+    ],
+    "columns": [
+      "userId",
+      "roleId",
+      "startsOn",
+      "endsOn",
+      "status"
+    ],
+    "fields": [
+      {
+        "key": "userId",
+        "label": "User",
+        "source": "users"
+      },
+      {
+        "key": "roleId",
+        "label": "Role",
+        "source": "roles"
+      },
+      {
+        "key": "startsOn",
+        "label": "Effective from",
+        "type": "date"
+      },
+      {
+        "key": "endsOn",
+        "label": "Effective through",
+        "type": "date",
+        "optional": true
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "choices": [
+          "Active",
+          "Inactive"
+        ]
+      }
+    ]
+  },
+  "configurations": {
+    "title": "Configuration Master",
+    "uniqueBy": [
+      "moduleId",
+      "key"
+    ],
+    "columns": [
+      "key",
+      "moduleId",
+      "valueType",
+      "value",
+      "status"
+    ],
+    "fields": [
+      {
+        "key": "key",
+        "label": "Configuration key"
+      },
+      {
+        "key": "moduleId",
+        "label": "Module (leave blank for global)",
+        "source": "modules",
+        "optional": true
+      },
+      {
+        "key": "valueType",
+        "label": "Value type",
+        "choices": [
+          "Text",
+          "Number",
+          "Boolean",
+          "JSON"
+        ]
+      },
+      {
+        "key": "value",
+        "label": "Value",
+        "type": "textarea"
+      },
+      {
+        "key": "description",
+        "label": "Description",
+        "type": "textarea",
+        "optional": true
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "choices": [
+          "Active",
+          "Inactive"
+        ]
+      }
+    ]
+  },
+  "codes": {
+    "title": "Codes Master",
+    "uniqueBy": [
+      "codeType",
+      "code"
+    ],
+    "columns": [
+      "code",
+      "name",
+      "codeType"
+    ],
+    "fields": [
+      {
+        "key": "code",
+        "label": "Code"
+      },
+      {
+        "key": "name",
+        "label": "Code Name"
+      },
+      {
+        "key": "codeType",
+        "label": "Code Type"
+      }
+    ]
+  },
+  "territories": {
+    "title": "Territory Master",
+    "columns": [
+      "code",
+      "name",
+      "type"
+    ],
+    "fields": [
+      {
+        "key": "code",
+        "label": "Territory code",
+        "unique": true
+      },
+      {
+        "key": "name",
+        "label": "Territory name"
+      },
+      {
+        "key": "type",
+        "label": "Type",
+        "choices": [
+          "Region",
+          "Zone"
+        ],
+        "initial": ""
+      }
+    ]
+  }
+}
